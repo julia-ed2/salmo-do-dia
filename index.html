@@ -3,29 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2b2140">
+<meta name="theme-color" content="#7c2cf5">
 <title>Salmo do dia</title>
+<meta name="claude:search" content="Página que mostra um versículo de salmo por dia, com opção de ler o salmo completo. Visual minimalista em branco e lilás com roxo vivo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141019);--ink:light-dark(#1b1722,#efeaf5);--mute:light-dark(#6a6275,#a79fb3);--band:#2b2140;--acc:light-dark(#b0472c,#f08a68);--line:light-dark(#e7e2ee,#2c2536)}
+:root{color-scheme:light;--bg:#fcfaff;--ink:#241a33;--mute:#7a6f8a;--roxo:#7c2cf5;--lilas:#f3ecff}
+:root[data-fundo=branco]{--bg:#ffffff;--lilas:#f5f1fb}
+:root[data-fundo=pessego]{--bg:#fff8f3;--lilas:#fde9dd;--mute:#87706a}
+:root[data-fundo=ceu]{--bg:#f6f9ff;--lilas:#e6edff}
+:root[data-fundo=noite]{color-scheme:dark;--bg:#130d1d;--ink:#f1ebfa;--mute:#a99cbd;--roxo:#a877ff;--lilas:#21163a}
+#abrir{position:absolute;top:16px;right:16px;width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:var(--lilas);color:var(--roxo);display:grid;place-items:center;box-shadow:0 2px 10px rgb(60 20 120/.12)}
+#abrir svg{width:22px;height:22px}
+#veu{position:fixed;inset:0;background:rgb(20 10 35/.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+#folha{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:520px;margin:0 auto;background:var(--bg);border-radius:28px 28px 0 0;padding:12px 20px calc(28px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.aberta #veu{opacity:1;pointer-events:auto}.aberta #folha{transform:none;box-shadow:0 -8px 30px rgb(40 15 80/.18)}
+#folha .alca{width:40px;height:5px;border-radius:3px;background:var(--mute);opacity:.35;margin:0 auto 14px}
+#folha h2{margin:0 0 16px;text-align:center;font:700 18px Nunito,sans-serif;color:var(--ink)}
+#opcoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#opcoes button{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:0;background:none;color:var(--ink);font:600 12px Nunito,sans-serif;border-radius:16px}
+#opcoes i{display:grid;place-items:center;width:100%;aspect-ratio:3/4;max-width:64px;border-radius:16px;background:var(--pb);border:2px solid rgb(120 90 160/.18);transition:transform .2s,border-color .2s}
+#opcoes i b{width:60%;height:34%;border-radius:8px;background:var(--pc);display:grid;place-items:center}
+#opcoes i b::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pr)}
+#opcoes [aria-pressed=true] i{border:3px solid var(--roxo);transform:translateY(-3px)}
+#opcoes [aria-pressed=true]{color:var(--roxo)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Literata,Georgia,serif;overflow-x:clip}
+body{transition:background .3s,color .3s;margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Lora,Georgia,serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{background:var(--band);color:#f3eefa;padding:48px 20px 36px;text-align:center}
-header p{margin:0;font:600 14px/1.4 Inter,system-ui,sans-serif;opacity:.8}
-h1{margin:6px 0 4px;font-size:clamp(40px,11vw,56px);line-height:1.05;font-weight:600}
-#data{font:400 14px Inter,system-ui,sans-serif;opacity:.75}
-main{max-width:640px;margin:0 auto;padding:28px 20px 40px}
-.v{margin:0 0 14px}
-.v sup{font:600 11px Inter,sans-serif;color:var(--acc);margin-right:6px}
-#estado{font:16px Inter,system-ui,sans-serif;color:var(--mute);text-align:center;padding:40px 0}
-footer{border-top:1px solid var(--line);max-width:640px;margin:0 auto;padding:20px;font:14px/1.5 Inter,system-ui,sans-serif;color:var(--mute);text-align:center}
-#prox{font-weight:600;color:var(--ink)}
-button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radius:22px;border:0;background:var(--acc);color:#fff;margin-top:12px}
+header{padding:56px 24px 8px;text-align:center}
+header p{margin:0;font:500 14px/1.4 Nunito,system-ui,sans-serif;color:var(--mute)}
+h1{margin:4px 0 2px;font:700 clamp(38px,10vw,52px)/1.05 Nunito,system-ui,sans-serif;color:var(--roxo)}
+#data{font:400 14px Nunito,system-ui,sans-serif;color:var(--mute)}
+main{width:100%;max-width:600px;margin:0 auto;padding:24px 20px 32px;flex:1}
+#texto{background:var(--lilas);border-radius:28px;padding:28px 24px}
+#texto:empty{display:none}
+.v{margin:0 0 12px}.v:last-child{margin:0}
+.v sup{font:700 11px Nunito,sans-serif;color:var(--roxo);margin-right:6px}
+#estado{font:16px Nunito,system-ui,sans-serif;color:var(--mute);text-align:center;padding:40px 0}
+footer{max-width:600px;margin:0 auto;padding:8px 24px 32px;font:14px/1.5 Nunito,system-ui,sans-serif;color:var(--mute);text-align:center}
+#prox{font-weight:700;color:var(--roxo)}
+.trecho{padding:40px 28px!important}
+.trecho .resto{display:none}
+.trecho .v{font-size:22px;line-height:1.6;text-align:center}
+.trecho .v sup{display:none}
+.dia{background:var(--bg);border-radius:14px;padding:8px 12px;margin-inline:-12px}
+.trecho .dia{background:none;padding:0;margin-inline:0}
+.ver{display:block;margin:24px auto 0}
+@keyframes pisca{0%{box-shadow:0 0 0 0 var(--roxo)}100%{box-shadow:0 0 0 14px transparent}}
+.pisca{animation:pisca 1.2s ease-out}
+button{font:700 16px Nunito,sans-serif;min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--roxo);color:#fff;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
 </style>
+<script>try{const f=localStorage.getItem("salmo-fundo");if(f)document.documentElement.dataset.fundo=f}catch(e){}</script>
 </head>
 <body>
+<button id="abrir" type="button" aria-label="Mudar o fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.6-4-8.4-9-8.4z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10.5" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg></button>
 <header>
   <p>Salmo do dia</p>
   <h1 id="titulo">Salmo</h1>
@@ -39,11 +73,23 @@ button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radi
   <div>Um salmo por dia. O próximo chega em <span id="prox">—</span>.</div>
   <div id="fonte" style="margin-top:8px"></div>
 </footer>
+<div id="veu"></div>
+<div id="folha" role="dialog" aria-modal="true" aria-labelledby="tf">
+  <div class="alca"></div>
+  <h2 id="tf">Escolha o fundo</h2>
+  <div id="opcoes">
+      <button type="button" data-f="" style="--pb:#fcfaff;--pc:#f3ecff;--pr:#7c2cf5"><i><b></b></i>Lilás</button>
+      <button type="button" data-f="branco" style="--pb:#ffffff;--pc:#f5f1fb;--pr:#7c2cf5"><i><b></b></i>Branco</button>
+      <button type="button" data-f="pessego" style="--pb:#fff8f3;--pc:#fde9dd;--pr:#7c2cf5"><i><b></b></i>Pêssego</button>
+      <button type="button" data-f="ceu" style="--pb:#f6f9ff;--pc:#e6edff;--pr:#7c2cf5"><i><b></b></i>Céu</button>
+      <button type="button" data-f="noite" style="--pb:#130d1d;--pc:#21163a;--pr:#a877ff"><i><b></b></i>Noite</button>
+  </div>
+</div>
 <script>
 {
   // Traduções da bible-api.com: a primeira é a preferida, a segunda é reserva
   const TRADUCOES = ['blivre', 'arc1911'];
-  const CHAVE = 'salmo-do-dia';
+  const CHAVE = 'salmo-do-dia-v2';
 
   const hoje = new Date();
   const y = hoje.getFullYear(), m = hoje.getMonth(), d = hoje.getDate();
@@ -68,13 +114,42 @@ button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radi
   function mostrar(dados) {
     $('estado').remove();
     const box = $('texto');
-    box.replaceChildren(...dados.verses.map(v => {
+    // Versículo do dia: sorteado a partir da data, então é o mesmo o dia todo para todo mundo
+    const h = Math.imul(diaNum ^ 0x9E3779B9, 2654435761) >>> 0;
+    const escolhido = h % dados.verses.length;
+    const qtd = dados.verses.length > 1 ? 1 : 0;
+    const ps = dados.verses.map((v, i) => {
       const p = document.createElement('p'); p.className = 'v';
+      if (i === escolhido) p.classList.add('dia'); else p.classList.add('resto');
       const n = document.createElement('sup'); n.textContent = v.verse;
       p.append(n, document.createTextNode(String(v.text).trim()));
       return p;
-    }));
-    $('fonte').textContent = `Texto: ${dados.translation_name || 'Bíblia'} · via bible-api.com`;
+    });
+    box.replaceChildren(...ps);
+    $('titulo').textContent = `Salmo ${salmo}:${dados.verses[escolhido].verse}`;
+    if (qtd) {
+      box.classList.add('trecho');
+      const b = document.createElement('button');
+      b.className = 'ver';
+      b.textContent = `Ler o salmo completo (${dados.verses.length} versículos)`;
+      b.onclick = () => {
+        const aberto = box.classList.toggle('trecho');
+        b.textContent = aberto ? `Ler o salmo completo (${dados.verses.length} versículos)` : 'Mostrar só o versículo do dia';
+        $('titulo').textContent = aberto ? `Salmo ${salmo}:${dados.verses[escolhido].verse}` : `Salmo ${salmo}`;
+        // Mantém o versículo do dia no mesmo lugar da tela: o resto do salmo "abre" em volta dele
+        const dia = box.querySelector('.dia');
+        if (aberto) { window.scrollTo(0, 0); return; }
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          const alvo = dia.getBoundingClientRect().top + window.scrollY - Math.max(96, innerHeight * 0.3);
+          window.scrollTo(0, Math.max(0, alvo));
+          dia.classList.remove('pisca'); void dia.offsetWidth; dia.classList.add('pisca');
+        }));
+      };
+      box.after(b);
+    }
+    const tr = dados.translation;
+    const nome = (tr && (tr.name || tr.id)) || dados.translation_name || 'Bíblia';
+    $('fonte').textContent = `Texto: ${nome} · via bible-api.com`;
   }
 
   function erro() {
@@ -93,7 +168,7 @@ button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radi
     } catch (_) {}
     for (const t of TRADUCOES) {
       try {
-        const r = await fetch(`https://bible-api.com/psalms+${salmo}?translation=${t}`);
+        const r = await fetch(`https://bible-api.com/data/${t}/PSA/${salmo}`);
         if (!r.ok) continue;
         const dados = await r.json();
         if (!dados.verses || !dados.verses.length) continue;
@@ -112,6 +187,24 @@ button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 20px;border-radi
     const h = Math.floor(ms / 36e5), min = Math.floor(ms % 36e5 / 6e4);
     $('prox').textContent = h ? `${h}h ${min}min` : `${min}min`;
   }
+
+  // Escolha do fundo, guardada no celular
+  const botoesFundo = [...document.querySelectorAll('#opcoes button')];
+  const marcar = f => botoesFundo.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.f === f)));
+  botoesFundo.forEach(b => b.onclick = () => {
+    const f = b.dataset.f;
+    if (f) document.documentElement.dataset.fundo = f; else delete document.documentElement.dataset.fundo;
+    try { f ? localStorage.setItem('salmo-fundo', f) : localStorage.removeItem('salmo-fundo'); } catch (_) {}
+    const cor = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+    document.querySelector('meta[name=theme-color]').setAttribute('content', cor);
+    marcar(f);
+    setTimeout(fechar, 250);
+  });
+  const fechar = () => document.body.classList.remove('aberta');
+  $('abrir').onclick = () => document.body.classList.add('aberta');
+  $('veu').onclick = fechar;
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
+  marcar(document.documentElement.dataset.fundo || '');
 
   carregar();
   contagem();
