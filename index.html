@@ -38,7 +38,7 @@ body{transition:background .3s,color .3s;margin:0;background:var(--bg);color:var
 #abrir{flex:none;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;background:var(--lilas);color:var(--roxo);display:grid;place-items:center}
 #abrir svg{width:22px;height:22px}
 main{position:relative;overflow:clip;width:100%;max-width:640px;margin:0 auto;padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-main::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:min(560px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgb(255 214 120/.22),var(--lilas) 38%,transparent 68%);opacity:.9;transition:opacity .4s}
+main::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:min(560px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgb(255 222 150/.1),var(--lilas) 50%,transparent 75%);opacity:.8;transition:opacity .4s}
 main:has(#texto:not(.trecho))::before{opacity:0}
 #data{font:600 13px Nunito,sans-serif;color:var(--roxo);background:var(--lilas);padding:6px 14px;border-radius:99px}
 #estado{font:16px Nunito,system-ui,sans-serif;color:var(--mute);padding:48px 0}
@@ -252,7 +252,7 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
         const blob = await gerarImagem(String(ver.text).trim(), `Salmo ${salmo}:${ver.verse}`);
         const arq = new File([blob], `salmo-${salmo}-${ver.verse}.png`, { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [arq] })) {
-          await navigator.share({ files: [arq], text: msg + '\n' + location.href });
+          await navigator.share({ files: [arq], text: msg });
         } else {
           // Sem compartilhamento de arquivos (ex.: computador): baixa a imagem
           const a = document.createElement('a');
@@ -283,8 +283,8 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
     const cor = n => css.getPropertyValue(n).trim();
     const bg = cor('--bg'), ink = cor('--ink'), roxo = cor('--roxo'), lilas = cor('--lilas'), mute = cor('--mute');
     c.fillStyle = bg; c.fillRect(0, 0, W, H);
-    const g = c.createRadialGradient(W / 2, 600, 0, W / 2, 600, 720);
-    g.addColorStop(0, 'rgba(255,214,120,.28)'); g.addColorStop(.38, lilas); g.addColorStop(1, bg);
+    const g = c.createRadialGradient(W / 2, 640, 0, W / 2, 640, 900);
+    g.addColorStop(0, 'rgba(255,222,150,.12)'); g.addColorStop(.5, lilas); g.addColorStop(1, bg);
     c.fillStyle = g; c.fillRect(0, 0, W, H);
 
     // Quebra o texto em linhas e diminui a fonte se o versículo for longo
@@ -317,16 +317,14 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
     // Marca no rodapé: candeia + nome
     c.font = '700 34px Nunito, sans-serif';
     const nome = 'Salmo do dia', wn = c.measureText(nome).width, x0 = W / 2 - (wn + 76) / 2;
-    c.save(); c.translate(x0, 1228); c.scale(.36, .36); c.translate(0, -40);
+    c.save(); c.translate(x0, 1246); c.scale(.36, .36); c.translate(0, -40);
     c.lineJoin = c.lineCap = 'round'; c.lineWidth = 9;
     const corpo = new Path2D('M42 150c0-26 22-38 50-38 22 0 36 6 46 14l16-2c10-1 14 9 4 13l-18 7c-8 16-26 24-48 24-30 0-50-4-50-18z');
     c.fillStyle = lilas; c.fill(corpo); c.strokeStyle = roxo; c.stroke(corpo);
     const chama = new Path2D('M154 118c-14-11-13-30 0-52 13 22 14 41 0 52z');
     c.fillStyle = '#f5b234'; c.fill(chama); c.strokeStyle = '#e08a1e'; c.lineWidth = 7; c.stroke(chama);
     c.restore();
-    c.fillStyle = ink; c.textAlign = 'left'; c.fillText(nome, x0 + 76, 1262);
-    c.fillStyle = mute; c.textAlign = 'center'; c.font = '500 26px Nunito, sans-serif';
-    c.fillText(location.host + location.pathname.replace(/index\.html$/, ''), W / 2, 1306);
+    c.fillStyle = ink; c.textAlign = 'left'; c.fillText(nome, x0 + 76, 1280);
 
     return new Promise(r => cv.toBlob(r, 'image/png'));
   }
