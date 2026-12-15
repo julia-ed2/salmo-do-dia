@@ -9,19 +9,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+html{overflow-x:clip}
 :root{color-scheme:light;--bg:#fcfaff;--ink:#241a33;--mute:#7a6f8a;--roxo:#7c2cf5;--lilas:#f3ecff}
 :root[data-fundo=branco]{--bg:#ffffff;--lilas:#f5f1fb}
 :root[data-fundo=pessego]{--bg:#fff8f3;--lilas:#fde9dd;--mute:#87706a}
 :root[data-fundo=ceu]{--bg:#f6f9ff;--lilas:#e6edff}
 :root[data-fundo=noite]{color-scheme:dark;--bg:#130d1d;--ink:#f1ebfa;--mute:#a99cbd;--roxo:#a877ff;--lilas:#21163a}
-#veu{position:fixed;inset:0;background:rgb(20 10 35/.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
-#folha{position:fixed;left:0;right:0;bottom:0;z-index:10;max-width:520px;margin:0 auto;background:var(--bg);border-radius:28px 28px 0 0;padding:12px 20px calc(28px + env(safe-area-inset-bottom));transform:translateY(calc(100% + 40px));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.aberta #veu{opacity:1;pointer-events:auto}.aberta #folha{transform:none;box-shadow:0 -8px 30px rgb(40 15 80/.18)}
-#folha .alca{width:40px;height:5px;border-radius:3px;background:var(--mute);opacity:.35;margin:0 auto 14px}
-#folha h2{margin:0 0 16px;text-align:center;font:700 18px Nunito,sans-serif;color:var(--ink)}
-#opcoes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-#opcoes button{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:0;background:none;color:var(--ink);font:600 12px Nunito,sans-serif;border-radius:16px}
-#opcoes i{display:grid;place-items:center;width:100%;aspect-ratio:3/4;max-width:64px;border-radius:16px;background:var(--pb);border:2px solid rgb(120 90 160/.18);transition:transform .2s,border-color .2s}
+#veu{position:fixed;inset:0;background:rgb(20 10 35/.4);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .3s;z-index:9}
+#folha{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:10;max-width:440px;max-height:calc(100svh - 24px);overflow:auto;margin:0 auto;background:var(--bg);border-radius:28px;padding:18px 18px 22px;box-shadow:0 12px 40px rgb(40 15 80/.25);opacity:0;visibility:hidden;transform:translateY(24px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s,visibility .35s}
+.aberta #veu{opacity:1;pointer-events:auto}.aberta #folha{opacity:1;visibility:visible;transform:none}
+.cab{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+#folha h2{margin:0;font:700 18px Nunito,sans-serif;color:var(--ink)}
+#fechar{width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:var(--lilas);color:var(--ink);display:grid;place-items:center}
+#fechar svg{width:18px;height:18px}
+#opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(52px,1fr));gap:12px 8px}
+#opcoes button{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:0;background:none;color:var(--mute);font:600 12px Nunito,sans-serif;border-radius:16px}
+#opcoes i{display:grid;place-items:center;width:100%;max-width:60px;aspect-ratio:3/4;border-radius:16px;background:var(--pb);border:2px solid rgb(120 90 160/.2);transition:transform .2s,border-color .2s}
 #opcoes i b{width:60%;height:34%;border-radius:8px;background:var(--pc);display:grid;place-items:center}
 #opcoes i b::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--pr)}
 #opcoes [aria-pressed=true] i{border:3px solid var(--roxo);transform:translateY(-3px)}
@@ -34,7 +37,7 @@ body{transition:background .3s,color .3s;margin:0;background:var(--bg);color:var
 .marca svg{display:block;width:36px;height:27px}
 #abrir{flex:none;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;background:var(--lilas);color:var(--roxo);display:grid;place-items:center}
 #abrir svg{width:22px;height:22px}
-main{position:relative;width:100%;max-width:640px;margin:0 auto;padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+main{position:relative;overflow:clip;width:100%;max-width:640px;margin:0 auto;padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 main::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:min(560px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgb(255 214 120/.22),var(--lilas) 38%,transparent 68%);opacity:.9;transition:opacity .4s}
 main:has(#texto:not(.trecho))::before{opacity:0}
 #data{font:600 13px Nunito,sans-serif;color:var(--roxo);background:var(--lilas);padding:6px 14px;border-radius:99px}
@@ -158,8 +161,10 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
 <div id="aviso" role="status"></div>
 <div id="veu"></div>
 <div id="folha" role="dialog" aria-modal="true" aria-labelledby="tf">
-  <div class="alca"></div>
-  <h2 id="tf">Escolha o fundo</h2>
+  <div class="cab">
+    <h2 id="tf">Escolha o fundo</h2>
+    <button id="fechar" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
   <div id="opcoes">
       <button type="button" data-f="" style="--pb:#fcfaff;--pc:#f3ecff;--pr:#7c2cf5"><i><b></b></i>Lilás</button>
       <button type="button" data-f="branco" style="--pb:#ffffff;--pc:#f5f1fb;--pr:#7c2cf5"><i><b></b></i>Branco</button>
@@ -303,6 +308,7 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
   const fechar = () => document.body.classList.remove('aberta');
   $('abrir').onclick = () => document.body.classList.add('aberta');
   $('veu').onclick = fechar;
+  $('fechar').onclick = fechar;
   document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
   marcar(document.documentElement.dataset.fundo || '');
 
