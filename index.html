@@ -59,6 +59,51 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
 <script>try{const f=localStorage.getItem("salmo-fundo");if(f)document.documentElement.dataset.fundo=f}catch(e){}</script>
 </head>
 <body>
+<style>
+#intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 38%,var(--lilas) 0,var(--bg) 62%);transition:opacity .7s ease,visibility .7s;cursor:pointer}
+#intro.sai{opacity:0;visibility:hidden}
+#intro[hidden]{display:none}
+.palco{position:relative;width:min(70vw,280px);aspect-ratio:5/4;margin:0 auto}
+.brilho{position:absolute;inset:8% 12%;border-radius:50%;background:radial-gradient(circle,rgb(255 255 255/.9),transparent 65%);animation:pulsa 2.4s ease-in-out infinite}
+.voo{position:absolute;inset:0;animation:chega 1.5s cubic-bezier(.2,.7,.25,1) both}
+.voo svg{width:100%;height:100%;overflow:visible;animation:paira 2.2s 1.5s ease-in-out infinite}
+.asa{transform-origin:112px 84px;animation:bate .42s ease-in-out infinite alternate}
+.asa.tras{animation-delay:-.05s}
+#intro h2{margin:18px 0 6px;font:700 clamp(28px,8vw,38px)/1.15 Nunito,sans-serif;color:var(--ink);animation:sobe .8s .9s both}
+#intro p{margin:0;font:500 18px Nunito,sans-serif;color:var(--mute);animation:sobe .8s 1.6s both}
+#intro .ref{margin-top:10px;font:700 26px Nunito,sans-serif;color:var(--roxo);animation:sobe .8s 2.2s both}
+#intro small{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom));left:0;right:0;font:13px Nunito,sans-serif;color:var(--mute);opacity:.7;animation:sobe .8s 2.6s both}
+.luz{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--roxo);opacity:0;left:var(--x);top:var(--y);animation:flutua 3s var(--d) ease-in-out infinite}
+@keyframes chega{0%{transform:translate(-90%,55%) rotate(-14deg) scale(.6);opacity:0}25%{opacity:1}100%{transform:none}}
+@keyframes paira{50%{transform:translateY(-8px)}}
+@keyframes bate{0%{transform:rotate(14deg)}100%{transform:rotate(-48deg) scale(.95,.85)}}
+@keyframes pulsa{50%{transform:scale(1.08);opacity:.7}}
+@keyframes sobe{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+@keyframes flutua{0%{opacity:0;transform:translateY(0)}40%{opacity:.45}100%{opacity:0;transform:translateY(-60px)}}
+</style>
+<div id="intro" hidden>
+  <div>
+    <div class="palco">
+      <div class="brilho"></div>
+      <i class="luz" style="--x:8%;--y:70%;--d:.2s"></i><i class="luz" style="--x:88%;--y:60%;--d:1s"></i><i class="luz" style="--x:22%;--y:20%;--d:1.8s"></i><i class="luz" style="--x:75%;--y:15%;--d:.6s"></i><i class="luz" style="--x:50%;--y:92%;--d:1.4s"></i>
+      <div class="voo">
+        <svg viewBox="0 0 200 160" aria-hidden="true" fill="#fff" stroke="var(--roxo)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+          <g class="asa tras"><path d="M114 84C108 58 100 36 80 14c-4 8-6 14-4 20-8-2-14 0-18 4 6 6 8 10 8 16-6 0-10 4-12 8 10 8 26 16 44 24z" fill="#ece2ff" transform="translate(10 -4)"/></g>
+          <path d="M20 104c14-4 26-8 38-12 14-12 42-18 66-16 10-10 22-14 32-12 8 2 12 6 14 10l12 4-12 4c-3 12-16 23-36 29-24 7-52 5-72-3-14 4-28 8-40 10 5-6 3-10-2-14z"/>
+          <path d="M58 100 32 108M60 106 38 114" fill="none" stroke-width="1.6" opacity=".5"/>
+          <circle cx="158" cy="70" r="2.6" fill="var(--roxo)" stroke="none"/>
+          <path d="M177 81c7 5 13 11 19 19" fill="none" stroke="#6fa35a" stroke-width="2"/>
+          <g fill="#8cc070" stroke="#6fa35a" stroke-width="1.3"><ellipse cx="187" cy="84" rx="5.5" ry="2.4" transform="rotate(25 187 84)"/><ellipse cx="183" cy="93" rx="5.5" ry="2.4" transform="rotate(70 183 93)"/><ellipse cx="195" cy="94" rx="5.5" ry="2.4" transform="rotate(-15 195 94)"/></g>
+          <g class="asa"><path d="M114 84C108 58 100 36 80 14c-4 8-6 14-4 20-8-2-14 0-18 4 6 6 8 10 8 16-6 0-10 4-12 8 10 8 26 16 44 24z"/><path d="M108 78c-6-18-14-34-26-50M98 82c-10-12-20-22-32-30" fill="none" stroke-width="1.6" opacity=".5"/></g>
+        </svg>
+      </div>
+    </div>
+    <h2>Que bom ter você aqui</h2>
+    <p>A palavra de hoje é…</p>
+    <div class="ref" id="introRef"></div>
+  </div>
+  <small>Toque para continuar</small>
+</div>
 <button id="abrir" type="button" aria-label="Mudar o fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.6-4-8.4-9-8.4z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10.5" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg></button>
 <header>
   <p>Salmo do dia</p>
@@ -206,7 +251,29 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
   document.addEventListener('keydown', e => { if (e.key === 'Escape') fechar(); });
   marcar(document.documentElement.dataset.fundo || '');
 
-  carregar();
+  // Abertura com a pomba: só na primeira visita do dia; o salmo carrega enquanto ela roda
+  const intro = $('intro');
+  let mostrarIntro = false;
+  try { mostrarIntro = localStorage.getItem('salmo-intro') !== chaveDia; } catch (_) {}
+  const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let saiu = false;
+  const sair = () => {
+    if (saiu) return; saiu = true;
+    intro.classList.add('sai');
+    setTimeout(() => intro.hidden = true, 750);
+    try { localStorage.setItem('salmo-intro', chaveDia); } catch (_) {}
+  };
+  if (mostrarIntro) {
+    intro.hidden = false;
+    $('introRef').textContent = `Salmo ${salmo}`;
+    intro.onclick = sair;
+  }
+  const tempoMin = new Promise(r => setTimeout(r, reduzir ? 900 : 3600));
+  const carregou = carregar().catch(() => {}).then(() => { $('introRef').textContent = $('titulo').textContent; });
+  if (mostrarIntro) {
+    Promise.all([tempoMin, carregou]).then(sair);
+    setTimeout(sair, 8000);
+  }
   contagem();
   setInterval(contagem, 30000);
 }
