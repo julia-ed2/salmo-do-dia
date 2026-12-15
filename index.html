@@ -72,6 +72,9 @@ main:has(#texto:not(.trecho)) #titulo::before,main:has(#texto:not(.trecho)) #tit
 .barra{height:6px;border-radius:3px;background:var(--bg);margin-top:8px;overflow:hidden}
 .barra i{display:block;height:100%;width:0;border-radius:3px;background:var(--roxo);transition:width .6s}
 #fonte{font:12px Nunito,sans-serif;color:var(--mute);text-align:center;margin-top:12px;opacity:.8}
+#subir{position:fixed;right:max(16px,calc((100% - 600px)/2));bottom:calc(20px + env(safe-area-inset-bottom));z-index:8;width:52px;height:52px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:var(--roxo);color:#fff;box-shadow:0 6px 20px rgb(80 30 160/.35);opacity:0;visibility:hidden;transform:translateY(16px) scale(.9);transition:opacity .25s,transform .25s,visibility .25s}
+#subir.on{opacity:1;visibility:visible;transform:none}
+#subir svg{width:24px;height:24px}
 #aviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font:600 14px Nunito,sans-serif;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:20}
 #aviso.on{opacity:1;transform:translate(-50%,0)}
 @keyframes pisca{0%{box-shadow:0 0 0 0 var(--roxo)}100%{box-shadow:0 0 0 14px transparent}}
@@ -159,6 +162,7 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
   </div>
   <div id="fonte"></div>
 </div>
+<button id="subir" type="button" aria-label="Voltar ao topo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div id="aviso" role="status"></div>
 <div id="veu"></div>
 <div id="folha" role="dialog" aria-modal="true" aria-labelledby="tf">
@@ -368,6 +372,12 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
     $('prox').textContent = h ? `${h}h ${min}min` : `${min}min`;
     $('barra').style.width = `${Math.min(100, 100 - ms / 864e3)}%`;
   }
+
+  // Botão flutuante de voltar ao topo
+  const subir = $('subir');
+  const verSubir = () => subir.classList.toggle('on', scrollY > innerHeight * 0.6);
+  addEventListener('scroll', verSubir, { passive: true });
+  subir.onclick = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
   // Escolha do fundo, guardada no celular
   const botoesFundo = [...document.querySelectorAll('#opcoes button')];
