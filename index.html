@@ -29,29 +29,53 @@
 #opcoes [aria-pressed=true] i{border:3px solid var(--roxo);transform:translateY(-3px)}
 #opcoes [aria-pressed=true]{color:var(--roxo)}
 *{box-sizing:border-box;min-width:0}
-body{transition:background .3s,color .3s;margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Lora,Georgia,serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+body{transition:background .3s,color .3s;margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Lora,Georgia,serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-header{padding:56px 24px 8px;text-align:center}
-header p{margin:0;font:500 14px/1.4 Nunito,system-ui,sans-serif;color:var(--mute)}
-h1{margin:4px 0 2px;font:700 clamp(38px,10vw,52px)/1.05 Nunito,system-ui,sans-serif;color:var(--roxo)}
-#data{font:400 14px Nunito,system-ui,sans-serif;color:var(--mute)}
-main{width:100%;max-width:600px;margin:0 auto;padding:24px 20px 32px;flex:1}
-#texto{background:var(--lilas);border-radius:28px;padding:28px 24px}
+.topo{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:640px;margin:0 auto;padding:16px 20px 0}
+.marca{display:flex;align-items:center;gap:8px;font:700 16px Nunito,sans-serif;color:var(--ink)}
+.marca svg{width:40px;height:30px}
+#abrir{width:44px;height:44px;min-height:0;padding:0;border-radius:50%;background:var(--lilas);color:var(--roxo);display:grid;place-items:center}
+#abrir svg{width:22px;height:22px}
+main{position:relative;width:100%;max-width:640px;margin:0 auto;padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+main::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:min(560px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgb(255 214 120/.22),var(--lilas) 38%,transparent 68%);opacity:.9;transition:opacity .4s}
+main:has(#texto:not(.trecho))::before{opacity:0}
+#data{font:600 13px Nunito,sans-serif;color:var(--roxo);background:var(--lilas);padding:6px 14px;border-radius:99px}
+#estado{font:16px Nunito,system-ui,sans-serif;color:var(--mute);padding:48px 0}
+#texto{width:100%}
 #texto:empty{display:none}
+.trecho{margin-top:28px}
+.trecho::before{content:"\201C";display:block;font:500 96px/.6 Lora,serif;color:var(--roxo);opacity:.25;margin-bottom:12px}
+.trecho .resto{display:none}
+.trecho .v{font-size:clamp(23px,6.4vw,28px);line-height:1.5;margin:0;text-wrap:balance}
+.trecho .v sup{display:none}
+#titulo:empty{display:none}
+#titulo{margin:24px 0 0;font:800 20px Nunito,sans-serif;color:var(--roxo);display:flex;align-items:center;gap:12px}
+#titulo::before,#titulo::after{content:"";width:24px;height:2px;border-radius:2px;background:currentColor;opacity:.3}
+main:has(#texto:not(.trecho)) #data{order:-2}
+main:has(#texto:not(.trecho)) #titulo{order:-1;font-size:30px;margin:20px 0 16px}
+main:has(#texto:not(.trecho)) #titulo::before,main:has(#texto:not(.trecho)) #titulo::after{display:none}
+#texto:not(.trecho){text-align:start;background:var(--lilas);border-radius:28px;padding:24px 22px;margin-top:4px}
 .v{margin:0 0 12px}.v:last-child{margin:0}
 .v sup{font:700 11px Nunito,sans-serif;color:var(--roxo);margin-right:6px}
-#estado{font:16px Nunito,system-ui,sans-serif;color:var(--mute);text-align:center;padding:40px 0}
-footer{max-width:600px;margin:0 auto;padding:8px 24px 32px;font:14px/1.5 Nunito,system-ui,sans-serif;color:var(--mute);text-align:center}
-#prox{font-weight:700;color:var(--roxo)}
-.trecho{padding:40px 28px!important}
-.trecho .resto{display:none}
-.trecho .v{font-size:22px;line-height:1.6;text-align:center}
-.trecho .v sup{display:none}
 .dia{background:var(--bg);border-radius:14px;padding:8px 12px;margin-inline:-12px}
 .trecho .dia{background:none;padding:0;margin-inline:0}
-.ver{display:block;margin:24px auto 0}
+#acoes{display:flex;gap:10px;justify-content:center;margin-top:32px;flex-wrap:wrap}
+#acoes:empty{display:none}
+.sec{width:48px;padding:0;background:var(--lilas);color:var(--roxo);display:grid;place-items:center}
+.sec svg{width:22px;height:22px}
+#rodape{width:100%;max-width:640px;margin:0 auto;padding:0 20px calc(20px + env(safe-area-inset-bottom))}
+.prox{display:flex;align-items:center;gap:14px;background:var(--lilas);border-radius:22px;padding:14px 18px;font:500 14px/1.4 Nunito,sans-serif;color:var(--mute);text-align:start}
+.prox svg{flex:none;width:40px;height:30px}
+.prox strong{display:block;font-weight:700;font-size:15px;color:var(--ink)}
+.barra{height:6px;border-radius:3px;background:var(--bg);margin-top:8px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:3px;background:var(--roxo);transition:width .6s}
+#fonte{font:12px Nunito,sans-serif;color:var(--mute);text-align:center;margin-top:12px;opacity:.8}
+#aviso{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font:600 14px Nunito,sans-serif;padding:10px 18px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+#aviso.on{opacity:1;transform:translate(-50%,0)}
 @keyframes pisca{0%{box-shadow:0 0 0 0 var(--roxo)}100%{box-shadow:0 0 0 14px transparent}}
 .pisca{animation:pisca 1.2s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#texto,#titulo,#acoes{animation:entra .6s both}
 button{font:700 16px Nunito,sans-serif;min-height:48px;padding:0 24px;border-radius:24px;border:0;background:var(--roxo);color:#fff;cursor:pointer;transition:transform .15s}
 button:active{transform:scale(.97)}
 button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
@@ -115,20 +139,25 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
   </div>
   <small>Toque para continuar</small>
 </div>
-<button id="abrir" type="button" aria-label="Mudar o fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.6-4-8.4-9-8.4z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10.5" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg></button>
-<header>
-  <p>Salmo do dia</p>
-  <h1 id="titulo">Salmo</h1>
-  <div id="data"></div>
-</header>
+<div class="topo">
+  <div class="marca"><svg viewBox="0 40 200 150" aria-hidden="true" fill="none" stroke="var(--roxo)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M42 150c0-26 22-38 50-38 22 0 36 6 46 14l16-2c10-1 14 9 4 13l-18 7c-8 16-26 24-48 24-30 0-50-4-50-18z" fill="var(--lilas)"/><path d="M154 118c-14-11-13-30 0-52 13 22 14 41 0 52z" fill="#f5b234" stroke="#e08a1e" stroke-width="7"/></svg>Salmo do dia</div>
+  <button id="abrir" type="button" aria-label="Mudar o fundo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4c0-4.6-4-8.4-9-8.4z"/><circle cx="7.5" cy="11" r="1" fill="currentColor"/><circle cx="10.5" cy="7" r="1" fill="currentColor"/><circle cx="15" cy="7.5" r="1" fill="currentColor"/></svg></button>
+</div>
 <main>
-  <div id="estado">Carregando o salmo de hoje…</div>
+  <div id="data"></div>
+  <div id="estado">Carregando a palavra de hoje…</div>
   <div id="texto"></div>
+  <h1 id="titulo"></h1>
+  <div id="acoes"></div>
 </main>
-<footer>
-  <div>Um salmo por dia. O próximo chega em <span id="prox">—</span>.</div>
-  <div id="fonte" style="margin-top:8px"></div>
-</footer>
+<div id="rodape">
+  <div class="prox">
+    <svg viewBox="0 40 200 150" aria-hidden="true" fill="none" stroke="var(--roxo)" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"><path d="M42 150c0-26 22-38 50-38 22 0 36 6 46 14l16-2c10-1 14 9 4 13l-18 7c-8 16-26 24-48 24-30 0-50-4-50-18z" fill="var(--lilas)"/><path d="M154 118c-14-11-13-30 0-52 13 22 14 41 0 52z" fill="#f5b234" stroke="#e08a1e" stroke-width="7"/></svg>
+    <div style="flex:1">Um versículo por dia<strong>Próximo em <span id="prox">—</span></strong><div class="barra"><i id="barra"></i></div></div>
+  </div>
+  <div id="fonte"></div>
+</div>
+<div id="aviso" role="status"></div>
 <div id="veu"></div>
 <div id="folha" role="dialog" aria-modal="true" aria-labelledby="tf">
   <div class="alca"></div>
@@ -164,8 +193,8 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
   const salmo = ordem()[((diaNum % 150) + 150) % 150];
 
   const $ = id => document.getElementById(id);
-  $('titulo').textContent = `Salmo ${salmo}`;
-  $('data').textContent = hoje.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const dataTxt = hoje.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('data').textContent = dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1);
 
   function mostrar(dados) {
     $('estado').remove();
@@ -187,10 +216,10 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
       box.classList.add('trecho');
       const b = document.createElement('button');
       b.className = 'ver';
-      b.textContent = `Ler o salmo completo (${dados.verses.length} versículos)`;
+      b.textContent = 'Ler salmo completo';
       b.onclick = () => {
         const aberto = box.classList.toggle('trecho');
-        b.textContent = aberto ? `Ler o salmo completo (${dados.verses.length} versículos)` : 'Mostrar só o versículo do dia';
+        b.textContent = aberto ? 'Ler salmo completo' : 'Voltar ao versículo';
         $('titulo').textContent = aberto ? `Salmo ${salmo}:${dados.verses[escolhido].verse}` : `Salmo ${salmo}`;
         // Mantém o versículo do dia no mesmo lugar da tela: o resto do salmo "abre" em volta dele
         const dia = box.querySelector('.dia');
@@ -201,11 +230,27 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
           dia.classList.remove('pisca'); void dia.offsetWidth; dia.classList.add('pisca');
         }));
       };
-      box.after(b);
+      $('acoes').append(b);
     }
+    // Compartilhar o versículo (ou copiar, se o celular não tiver compartilhamento)
+    const ver = dados.verses[escolhido];
+    const msg = `“${String(ver.text).trim()}”\nSalmo ${salmo}:${ver.verse}`;
+    const s = document.createElement('button');
+    s.className = 'sec'; s.setAttribute('aria-label', 'Compartilhar versículo');
+    s.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
+    s.onclick = async () => {
+      try { if (navigator.share) { await navigator.share({ text: msg + '\n' + location.href }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+      try { await navigator.clipboard.writeText(msg); aviso('Versículo copiado'); } catch (_) { aviso('Não foi possível copiar'); }
+    };
+    $('acoes').append(s);
     const tr = dados.translation;
     const nome = (tr && (tr.name || tr.id)) || dados.translation_name || 'Bíblia';
     $('fonte').textContent = `Texto: ${nome} · via bible-api.com`;
+  }
+
+  function aviso(t) {
+    const a = $('aviso'); a.textContent = t; a.classList.add('on');
+    clearTimeout(aviso.t); aviso.t = setTimeout(() => a.classList.remove('on'), 2200);
   }
 
   function erro() {
@@ -242,6 +287,7 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
     if (ms <= 1000) return location.reload();
     const h = Math.floor(ms / 36e5), min = Math.floor(ms % 36e5 / 6e4);
     $('prox').textContent = h ? `${h}h ${min}min` : `${min}min`;
+    $('barra').style.width = `${Math.min(100, 100 - ms / 864e3)}%`;
   }
 
   // Escolha do fundo, guardada no celular
