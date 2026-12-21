@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Nunito:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-html{overflow-x:clip}
+html{overflow-x:hidden;overflow-x:clip}
 :root{color-scheme:light;--bg:#fcfaff;--ink:#241a33;--mute:#7a6f8a;--roxo:#7c2cf5;--lilas:#f3ecff}
 :root[data-fundo=branco]{--bg:#ffffff;--lilas:#f5f1fb}
 :root[data-fundo=pessego]{--bg:#fff8f3;--lilas:#fde9dd;--mute:#87706a}
@@ -30,14 +30,14 @@ html{overflow-x:clip}
 #opcoes [aria-pressed=true] i{border:3px solid var(--roxo);transform:translateY(-3px)}
 #opcoes [aria-pressed=true]{color:var(--roxo)}
 *{box-sizing:border-box;min-width:0}
-body{transition:background .3s,color .3s;margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Lora,Georgia,serif;overflow-x:clip;min-height:100svh;display:flex;flex-direction:column}
+body{transition:background .3s,color .3s;margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 Lora,Georgia,serif;overflow-x:clip;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:0 max(20px,calc((100% - 600px)/2));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--roxo) 14%,transparent)}
+.topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px;padding:0 max(20px,calc((100% - 600px)/2));background:var(--bg);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--lilas);border-bottom:1px solid color-mix(in srgb,var(--roxo) 14%,transparent)}
 .marca{display:flex;align-items:center;gap:10px;font:700 17px/1 Nunito,sans-serif;color:var(--ink)}
 .marca svg{display:block;width:36px;height:27px}
 #abrir{flex:none;width:42px;height:42px;min-height:0;padding:0;border-radius:50%;background:var(--lilas);color:var(--roxo);display:grid;place-items:center}
 #abrir svg{width:22px;height:22px}
-main{position:relative;overflow:clip;width:100%;max-width:640px;margin:0 auto;padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+main{position:relative;overflow:hidden;overflow:clip;width:100%;max-width:640px;margin:0 auto;padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 main::before{content:"";position:absolute;z-index:-1;left:50%;top:44%;width:min(560px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgb(255 222 150/.1),var(--lilas) 50%,transparent 75%);opacity:.8;transition:opacity .4s}
 main:has(#texto:not(.trecho))::before{opacity:0}
 #data{font:600 13px Nunito,sans-serif;color:var(--roxo);background:var(--lilas);padding:6px 14px;border-radius:99px}
