@@ -139,7 +139,7 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
     <p class="verso">“Lâmpada para os meus pés é a tua palavra”<span>Salmo 119:105</span></p>
     <div class="linha"></div>
     <h2>Que bom ter você aqui</h2>
-    <p>A palavra de hoje é…</p>
+    <p>O salmo de hoje é…</p>
     <div class="ref" id="introRef"></div>
   </div>
   <small>Toque para continuar</small>
@@ -410,11 +410,11 @@ button:focus-visible{outline:3px solid var(--roxo);outline-offset:3px}
   };
   if (mostrarIntro) {
     intro.hidden = false;
-    $('introRef').textContent = `Salmo ${salmo}`;
+    $('introRef').textContent = `${salmo}`;
     intro.onclick = sair;
   }
   const tempoMin = new Promise(r => setTimeout(r, reduzir ? 2500 : 8600));
-  const carregou = carregar().catch(() => {}).then(() => { $('introRef').textContent = $('titulo').textContent; });
+  const carregou = carregar().catch(() => {}).then(() => { $('introRef').textContent = $('titulo').textContent.replace(/^Salmo\s*/, ''); });
   if (mostrarIntro) {
     Promise.all([tempoMin, carregou]).then(sair);
     setTimeout(sair, 14000);
